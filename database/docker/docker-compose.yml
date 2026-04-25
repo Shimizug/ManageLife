@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    container_name: managelife-db
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/ddl:/db/ddl:ro
+      - ./database/dml:/db/dml:ro
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  postgres_data:
