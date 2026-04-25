@@ -65,12 +65,15 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { apiClient } from '@/api/apiClient'
+import { useRouter } from 'vue-router'
 
 const form = ref(false)
 const loading = ref(false)
 const mailAddress = ref('')
 const password = ref('')
 const showPassword = ref(false)
+const router = useRouter()
 
 const rules = {
   required: (value: string) => !!value || '必須項目です',
@@ -83,15 +86,25 @@ const rules = {
     !v || /^(?=.*[a-zA-Z])(?=.*\d)[A-Za-z\d]+$/.test(v) || '英字と数字を含めてください',
 }
 
-const onLogin = () => {
-  // バリデーションチェック
+const onLogin = async () => {
   if (!form.value) return
 
-  // ログイン処理
   loading.value = true
-  setTimeout(() => {
+
+  try {
+    const response = await apiClient.post('/login', {
+      mailAddress: mailAddress.value,
+      password: password.value,
+    })
+
+    const token = response.data.token
+
+    localStorage.setItem('token', token)
+    router.push('/home')
+  } catch (error) {
+    alert('メールアドレスまたはパスワードが正しくありません')
+  } finally {
     loading.value = false
-    alert(`メールアドレス: ${mailAddress.value}, パスワード: ${password.value}`)
-  }, 1000)
+  }
 }
 </script>

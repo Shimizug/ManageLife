@@ -18,12 +18,15 @@ const router = createRouter({
       children: [
         {
           path: '',
-          component: LoginView
+          component: LoginView,
         },
       ],
     },
-    // Auto-generated routes
-    ...routes,
+    {
+      path: '/',
+      component: DefaultLayout,
+      children: [...routes],
+    },
   ],
 })
 

@@ -12,7 +12,8 @@ CREATE TABLE IF NOT EXISTS m_user (
     updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     support_character_id INTEGER,
-    icon BYTEA
+    icon BYTEA,
+    CONSTRAINT uq_m_user_mail_address UNIQUE (mail_address)
 );
 COMMENT ON TABLE m_user IS 'ユーザマスタ';
 COMMENT ON COLUMN m_user.user_id IS 'ユーザID';
